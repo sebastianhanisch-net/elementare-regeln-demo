@@ -70,6 +70,17 @@ Weiter unten: fünf Experimente (**🔬**), **🚧 Wo die Annahmen enden** und d
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-weit-reicht-eine-stoerung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich eine Reihe von Lämpchen vor, die an oder aus sind. Alle schalten im selben Takt, und jedes richtet sich nur nach sich selbst und seinen beiden Nachbarn. Nun lassen wir dieselbe Reihe zweimal laufen, wobei in der zweiten **ein einziges Lämpchen umgekippt** ist. Die Demo zeigt, wie sich der Unterschied zwischen beiden entwickelt: Er kann verschwinden, klein bleiben, wandern oder immer breiter werden. Weil jedes Lämpchen nur seine Nachbarn sieht, kommt er je Takt höchstens einen Platz weiter. Die Demo probiert alle möglichen Regeln durch und vergleicht sie. Es ist ein Modell mit zufällig gewählten Anfängen, keine Messung an etwas Echtem.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/wie-weit-reicht-eine-stoerung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Schadenmessung", expanded=True):
     n_cls = len({K.equivalence_class(r) for r in range(256)})
     n_perm = len(E.permutative_groups()["union"])
@@ -375,6 +386,25 @@ st.markdown("---")
 # --- Mathematik ----------------------------------------------------------------------------------------------------------------------------------
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/wie-weit-reicht-eine-stoerung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind eine Regelnummer $R$, ein Ring mit $L$ Zellen, eine Anfangsdichte $p$, $N$ Läufe und eine Zeit $T$. Gesucht ist, wie sich der Schaden $D_t$ (die Zellen, in denen der gestörte vom ungestörten Lauf abweicht) mit der Zeit entwickelt: ob er überlebt, wie breit er wird und wie weit er reicht.
+
+| Symbol | Bedeutung |
+|---|---|
+| $x_i^t$, $y_i^t$ | Zustand der Zelle $i$ nach $t$ Schritten im ungestörten und im gestörten Lauf |
+| $f_R$ | Regelfunktion mit 8 Einträgen |
+| $D_t$ | Menge der Zellen, in denen die beiden Läufe verschieden sind |
+| $H_t$ | Zahl der Zellen in $D_t$ (Hamming-Abstand) |
+| $B_t$, $\tilde B_t$ | Breite eines Laufs und Median der Breite über alle Läufe |
+| $A_t$ | Reichweite: größter Abstand eines Unterschieds von der gekippten Zelle |
+| $S_t$ | Anteil der Läufe, in denen nach $t$ Schritten noch ein Unterschied besteht |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/wie-weit-reicht-eine-stoerung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** eine Regelnummer $R \in \{0, \dots, 255\}$, eine Ringlänge $L$, eine Anfangsdichte $p$, eine Zahl $N$ von Läufen und eine Zeit $T \le L/2 - 1$. **Gesucht:** der Schaden $D_t$ und die Kennzahlen der Experimente.
