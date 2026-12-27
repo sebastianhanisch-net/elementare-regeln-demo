@@ -89,7 +89,7 @@ with st.expander("So funktioniert die Schadenmessung", expanded=True):
 1. **Regel und Ring.** Eine Regel ist eine Tabelle mit 8 Einträgen: Zustand links, Mitte, rechts (3 Bits) → neuer Zustand der Mitte. Die Wolfram-Nummer ist die Zahl, deren Bit `4·l + 2·c + r` dieser Eintrag ist (Regel 110 = `01101110` binär). Die Zellen liegen auf einem **Ring** der Länge L und werden **synchron** aktualisiert.
 2. **Zwei Läufe, eine gekippte Zelle.** Beide Läufe starten mit derselben Zufallskonfiguration (jede Zelle ist mit Wahrscheinlichkeit p im Zustand 1); im zweiten ist die Mittelzelle gekippt. Der **Schaden** zum Schritt t ist die Menge der Zellen, in denen beide Läufe verschieden sind.
 3. **Vier Maße** (Zähleinheit: Schritt t, Zelle, Lauf): die **Überlebensrate** (Anteil der Läufe mit mindestens einem Unterschied), der mittlere **Hamming-Abstand** (Zahl der Unterschiede), die **Breite** (linker bis rechter Unterschied plus 1; Median über **alle** Läufe, Läufe ohne Unterschied zählen 0) und die **Reichweite** (größter Abstand eines Unterschieds von der Mitte). Nach t Schritten liegt jeder Unterschied höchstens t Zellen von der Mitte entfernt (**Lichtkegel**).
-4. **Warum das mehr als eine Spielerei ist:** Die Breite ÷ t trennt die 256 Regeln bei Anfangsdichte 0,5 und t ≥ 60 in zwei Gruppen (Experiment 2), die Messregel für „Klasse IV“ liefert dagegen nur einen Restbehälter (Experiment 3), und für {n_perm} Regeln folgt die Kante des Schadens aus der Regeltabelle allein (Experiment 4). Unter Spiegelung und Vertauschen von 0 und 1 bleiben {n_cls} Regeln inäquivalent; das ist die Zahl der Äquivalenzklassen, nicht die der Verhaltensklassen.
+4. **Warum das mehr als eine Spielerei ist:** Die Breite ÷ t trennt die 256 Regeln bei Anfangsdichte 0,5 zu den gemessenen Zeiten t = 60, 120 und 240 in zwei Gruppen (Experiment 2), die Messregel für „Klasse IV“ liefert dagegen nur einen Restbehälter (Experiment 3), und für {n_perm} Regeln folgt die Kante des Schadens aus der Regeltabelle allein (Experiment 4). Unter Spiegelung und Vertauschen von 0 und 1 bleiben {n_cls} Regeln inäquivalent; das ist die Zahl der Äquivalenzklassen, nicht die der Verhaltensklassen.
         """
     )
 
@@ -220,7 +220,7 @@ k2.metric("Nur Läufe mit Unterschied", f"{sp_dam.counts[0]} : {sp_dam.counts[1]
 sc_col, hi_col = st.columns(2)
 sc_col.plotly_chart(V.build_split_scatter(rules2, t2, sp.ratios, thr2, set(sp.broad)), width="stretch", key="split_scatter")
 hi_col.plotly_chart(V.build_split_hist(sp.ratios, thr2, t2), width="stretch", key="split_hist")
-st.caption("Links: jede Regel ein Punkt (Kreis = schmal, Raute = breit). Rechts: Zahl der Regeln je Klasse der Breite ÷ t (logarithmische Achse); bei Anfangsdichte 0,5 und t ≥ 60 ist die Lücke zwischen den Gruppen leer, bei anderen Einstellungen siehe die Zahlen unter dem Diagramm (größter schmaler, kleinster breiter Wert).")
+st.caption("Links: jede Regel ein Punkt (Kreis = schmal, Raute = breit). Rechts: Zahl der Regeln je Klasse der Breite ÷ t (logarithmische Achse); bei Anfangsdichte 0,5 und t = 60, 120 oder 240 ist die Lücke zwischen den Gruppen leer (Messungen A, C), bei anderen Einstellungen siehe die Zahlen unter dem Diagramm (größter schmaler, kleinster breiter Wert).")
 kind, text = E.verdict_split(label2, sp, not all_runs, thr2)
 getattr(st, kind)(text)
 if src in ("B", "D"):
@@ -264,7 +264,7 @@ rows3 = [
     for r in C.IV_NAMED
 ]
 st.dataframe(rows3, hide_index=True, column_config={"Überlebensrate": st.column_config.NumberColumn(format="%.2f"), "Breite ÷ t": st.column_config.NumberColumn(format="%.3f")})
-st.caption("Die vier Regeln der Standardzählung für Wolframs Klasse IV (aus der Literatur, Zusammenfassung gelesen). Zahl der Regeln je Klasse bei den gewählten Schwellen: " + ", ".join(f"{c}: {n}" for c, n in cnt3.items()) + ".")
+st.caption("Die vier Regeln der Standardzählung für Wolframs Klasse IV (nach Martínez 2013). Zahl der Regeln je Klasse bei den gewählten Schwellen: " + ", ".join(f"{c}: {n}" for c, n in cnt3.items()) + ".")
 sp3 = E.split_by_width(rules3, t3)
 kind, text = E.verdict_iv(f"Messung {src3}", t3, round(float(s_thr), 2), round(float(b_thr), 2), cl3, grid3, cells3, sp3.counts)
 getattr(st, kind)(text)
@@ -375,8 +375,8 @@ st.markdown(
 )
 st.markdown(
     """
-**Literatur** (aus der Literatur, Zusammenfassung gelesen, nicht am Original geprüft): Die **Zugehörigkeit zu den formalisierten Klassen von Culik und Yu (1988) ist unentscheidbar**; das gilt für die formalen Klassen über alle Zellularautomaten.
-Für eine **einzelne** der 256 Regeln ist die Zuordnung eine endliche, nur nicht formal definierte Tatsache. Umkehrbarkeit ist bei einer Dimension entscheidbar, ab zwei Dimensionen nicht (Kari). Die Standardzählung 8 / 65 / 11 / 4 der Klassen (Martínez, Zusammenfassung) summiert sich zu 88, der Zahl der Äquivalenzklassen, **nicht** zu 256, und ist keine Messung.
+**Literatur** (Culik und Yu nach Martínez, das Original ist nicht gelesen): Die **Zugehörigkeit zu den formalisierten Klassen von Culik und Yu (1988) ist unentscheidbar**; das gilt für die formalen Klassen über alle Zellularautomaten.
+Für eine **einzelne** der 256 Regeln ist die Zuordnung eine endliche, nur nicht formal definierte Tatsache. Umkehrbarkeit ist bei einer Dimension entscheidbar, ab zwei Dimensionen nicht (Kari). Die Standardzählung 8 / 65 / 11 / 4 der Klassen (Martínez) summiert sich zu 88, der Zahl der Äquivalenzklassen, **nicht** zu 256, und ist keine Messung.
 Eine Aussage über **reale** Systeme folgt aus keinem dieser Befunde: es ist ein Modell auf einem Ring mit Zufallsstarts.
     """
 )
@@ -413,9 +413,9 @@ with st.expander("📐 Mathematische Formulierung"):
 |---|---|
 | $x_i^t \in \{0,1\}$ | Zustand der Zelle $i$ (modulo $L$) nach $t$ Schritten |
 | $f_R$ | Regelfunktion, Tabelle mit 8 Einträgen |
-| $y^t$ | gestörter Lauf, $y^0$ = $x^0$ mit gekippter Mittelzelle $c$ |
+| $y^t$ | gestörter Lauf, $y^0$ = $x^0$ mit gekippter Mittelzelle $m$ |
 | $D_t$ | Menge der Zellen mit $x_i^t \ne y_i^t$ |
-| $\ell_t, r_t$ | kleinster und größter Index in $D_t$ (Abstand zur Mitte $c$) |
+| $\ell_t, r_t$ | kleinster und größter Index in $D_t$ (Abstand zur Mittelzelle $m$) |
 
 **Regel und Schritt.**
 
@@ -423,19 +423,19 @@ $$f_R(l, c, r) = \left\lfloor R / 2^{4l + 2c + r} \right\rfloor \bmod 2, \qquad 
 
 **Schaden, Breite, Reichweite** (je Lauf; bei $D_t = \emptyset$ sind beide 0, und dieser Lauf zählt in den Medianen mit 0):
 
-$$H_t = |D_t|, \qquad B_t = r_t - \ell_t + 1, \qquad A_t = \max\left(|\ell_t - c|,\; |r_t - c|\right)$$
+$$H_t = |D_t|, \qquad B_t = r_t - \ell_t + 1, \qquad A_t = \max\left(|\ell_t - m|,\; |r_t - m|\right)$$
 
 **Überlebensrate** $S_t$ und Breite $\tilde B_t$ als Median über alle $N$ Läufe:
 
 $$S_t = \frac{\#\{\text{Läufe mit } D_t \ne \emptyset\}}{N}, \qquad \tilde B_t = \operatorname{median}_{\text{Läufe}}\, B_t$$
 
-**Zweiteilung:** schmal, wenn $\tilde B_t / t < 0{,}3$, sonst breit. **Lichtkegel:** $D_t \subseteq \{c - t, \dots, c + t\}$.
+**Zweiteilung:** schmal, wenn $\tilde B_t / t < 0{,}3$, sonst breit. **Lichtkegel:** $D_t \subseteq \{m - t, \dots, m + t\}$.
 
 **Messregel v1.** $h$ sei der Anteil der Läufe mit homogener ungestörter Konfiguration bei $t$:
 
 $$\text{Klasse} = \begin{cases} \mathrm{I} & h \ge 0{,}5 \\ \mathrm{II} & \text{sonst, } \tilde B_t / t < 0{,}1 \\ \mathrm{III} & \text{sonst, } S_t \ge s \text{ und } \tilde B_t / t \ge b \\ \mathrm{IV} & \text{sonst} \end{cases}$$
 
-**Permutativ.** $R$ ist linkspermutativ, wenn $f_R(1, c, r) \ne f_R(0, c, r)$ für alle $c, r$ gilt; dann liegt $r_t = c + t$ in jedem Lauf mit $D_t \ne \emptyset$. Rechtspermutativ entsprechend mit $\ell_t = c - t$.
+**Permutativ.** $R$ ist linkspermutativ, wenn $f_R(1, c, r) \ne f_R(0, c, r)$ für alle $c, r$ gilt; dann liegt $r_t = m + t$ in jedem Lauf mit $D_t \ne \emptyset$. Rechtspermutativ entsprechend mit $\ell_t = m - t$.
 
 **Ein-Schritt-Empfindlichkeit** (die anderen beiden Eingänge unabhängig mit Wahrscheinlichkeit $p$ im Zustand 1):
 
@@ -447,7 +447,7 @@ $$\mathbb{E}\, H_t = \sum_{a \in \{0,1\}^{4t+1}} p^{k(a)} (1-p)^{4t+1-k(a)}\; H_
 
 **Regel 90** (additiv): $D_t$ ist das Polynom $(x^{-1} + x)^t$ modulo 2, seine Zellenzahl ist $2^{s_2(t)}$ mit der Binärquersumme $s_2(t)$ (Lucas); Regel 150 entsprechend mit $(x^{-1} + 1 + x)^t$.
 
-**Literatur.** Bagnoli, Rechtman, Ruffo (1992), Phys. Lett. A 172, 34–38 (Schadenausbreitung, Boolesche Ableitung; Suchtreffer, nicht am Original gelesen). Culik, Yu (1988), Complex Systems 2 (formale Klassen, unentscheidbar; Kurzfassung gelesen). Cook (2004), Complex Systems 15, 1–40 (Regel 110 universell; Kurzfassung gelesen). Martínez (arXiv 1306.5577; Zählung 8/65/11/4; Kurzfassung gelesen).
+**Literatur.** Bagnoli, Rechtman, Ruffo (1992), Phys. Lett. A 172, 34 (Schadenausbreitung, Boolesche Ableitung; gelesen ist die arXiv-Fassung cond-mat/9811159). Culik, Yu (1988), Complex Systems 2, 177–190 (formale Klassen, unentscheidbar; nicht gelesen, nach Martínez). Cook (2004), Complex Systems 15, 1–40 (Regel 110 universell; Einleitung gelesen). Martínez (arXiv 1306.5577; Zählung 8/65/11/4; Klassentabelle gelesen).
         """
     )
 
